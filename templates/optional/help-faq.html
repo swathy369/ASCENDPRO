@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AscendPro| Help Center</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --primary: #3E5F5C;      /* Deep Lagoon */
+            --secondary: #729A94;    /* Coastal Teal */
+            --accent: #D1A679;       /* Golden Mirage */
+            --sand: #E6D5C3;         /* Sunkissed Sand */
+            --light: #F7F3EC;        /* Luminous Pearl */
+            --dark: #2f3e3b;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: white;
+            border-bottom: 1px solid var(--sand);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .btn-outline-secondary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: white;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .hero-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+
+        .hero-subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar .input-group-text {
+            background-color: white;
+            border: none;
+            color: var(--secondary);
+            padding-left: 1.5rem;
+        }
+
+        .search-bar .form-control {
+            border: none;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+        }
+
+        .search-bar .form-control:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--dark);
+        }
+
+        .search-suggestions a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .search-suggestions a:hover {
+            text-decoration: underline;
+        }
+
+        /* Help Desk Section */
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+
+        .help-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--sand);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .help-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .help-card-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(62, 95, 92, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .help-card-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .help-card-description {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .help-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--sand);
+            padding-top: 1rem;
+        }
+
+        .article-count {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .explore-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .explore-link:hover {
+            color: var(--primary);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: white;
+            padding: 5rem 0;
+            border-top: 1px solid var(--sand);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .accordion-button {
+            background-color: var(--light);
+            color: var(--primary);
+            font-weight: 600;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid var(--sand);
+            box-shadow: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--light);
+            color: var(--primary);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(62, 95, 92, 0.25);
+            border-color: var(--accent);
+        }
+
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%233E5F5C'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%233E5F5C'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-item {
+            border: 1px solid var(--sand);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-body {
+            background-color: white;
+            color: var(--dark);
+            padding: 1.5rem;
+            border-top: 1px solid var(--sand);
+        }
+
+        .accordion-body p {
+            margin-bottom: 0.75rem;
+        }
+
+        .accordion-body ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .accordion-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-text {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .highlight-text:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light);
+            padding: 5rem 0;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 12px;
+            border: 1px solid var(--sand);
+        }
+
+        .contact-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        .contact-description {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .contact-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 2.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            transition: background-color 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .contact-options {
+            color: var(--secondary);
+        }
+
+        .contact-option {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-option:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--sand);
+            margin-top: auto;
+            padding: 3rem 0 !important;
+        }
+
+        footer h5 {
+            color: var(--light);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: var(--sand);
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--sand);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .text-sand {
+            color: var(--sand) !important;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-options {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .contact-option {
+                display: block;
+                margin-right: 0 !important;
+                margin-bottom: 0.5rem;
+            }
+            
+            .footer-links {
+                justify-content: flex-start;
+                margin-top: 1.5rem;
+            }
+            
+            .text-md-end {
+                text-align: left !important;
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .help-card {
+                padding: 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem !important;
+            }
+            
+            .accordion-button {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid main-container">
+        <header class="header py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1 class="logo mb-0">
+                            <i class="fas fa-life-ring me-2"></i>AscendPro
+                        </h1>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="btn btn-outline-secondary">
+                            <i class="fas fa-user me-1"></i> Admin Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section py-5">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h1 class="hero-title mb-4">How can we help?</h1>
+                            <p class="hero-subtitle mb-4">Search Beacon, Docs, Reports, etc</p>
+                            
+                            <!-- Search Bar -->
+                            <div class="search-container mb-5">
+                                <div class="input-group search-bar">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control" placeholder="Search for articles, guides, and more...">
+                                    <button class="btn search-btn" type="button">Search</button>
+                                </div>
+                                <div class="search-suggestions mt-2">
+                                    <small>Popular searches: <a href="#">Getting Started</a>, <a href="#">Reports</a>, <a href="#">Account Setup</a></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Help Desk Sections -->
+            <section class="help-desk py-5">
+                <div class="container">
+                    <h2 class="section-title mb-5 text-center">Help Desk</h2>
+                    
+                    <div class="row g-4">
+                        <!-- Getting Started Card -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="help-card h-100">
+                                <div class="help-card-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h3 class="help-card-title">Getting Started</h3>
+                                <p class="help-card-description">
+                                    Get your Help Scout account set up in just 6 simple steps.
+                                </p>
+                                <div class="help-card-footer">
+                                    <span class="article-count">8 articles</span>
+                                    <a href="#" class="explore-link">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Management Card -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="help-card h-100">
+                                <div class="help-card-icon">
+                                    <i class="fas fa-users-cog"></i>
+                                </div>
+                                <h3 class="help-card-title">Account Management</h3>
+                                <p class="help-card-description">
+                                    Managing your account, creating new Users, pricing details, exporting data
+                                </p>
+                                <div class="help-card-footer">
+                                    <span class="article-count">30 articles</span>
+                                    <a href="#" class="explore-link">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reporting Card -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="help-card h-100">
+                                <div class="help-card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="help-card-title">Reporting</h3>
+                                <p class="help-card-description">
+                                    Reporting features, metric definitions, use case scenarios
+                                </p>
+                                <div class="help-card-footer">
+                                    <span class="article-count">11 articles</span>
+                                    <a href="#" class="explore-link">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <div class="container">
+                    <h2 class="section-title text-center">Frequently Asked Questions</h2>
+                    <p class="text-center text-muted mb-5">Find quick answers to the most common questions about our platform.</p>
+                    
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    How do I reset my password?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>To reset your password, go to the login page and click on "Forgot Password". Enter your email address and we'll send you a link to reset your password. The link will be valid for 24 hours.</p>
+                                    <p>If you don't receive the email within a few minutes, please check your spam folder. For additional security, we recommend enabling two-factor authentication after resetting your password.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    What payment methods do you accept?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>We accept all major credit cards (Visa, MasterCard, American Express, Discover), PayPal, and bank transfers for annual plans. All payments are processed securely through our encrypted payment gateway.</p>
+                                    <p>For enterprise customers, we also offer invoice-based billing with net-30 terms. Contact our sales team for more information about enterprise payment options.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    How can I upgrade or downgrade my plan?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>You can upgrade or downgrade your plan at any time from your account settings:</p>
+                                    <ol>
+                                        <li>Go to <strong>Account Settings > Billing</strong></li>
+                                        <li>Click on <strong>Change Plan</strong></li>
+                                        <li>Select your new plan and confirm the change</li>
+                                    </ol>
+                                    <p>When upgrading, you'll be charged a prorated amount for the remainder of your billing cycle. When downgrading, the changes will take effect at the start of your next billing cycle.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Is there a free trial available?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Yes, we offer a 14-day free trial for all our paid plans. During the trial, you have full access to all features of the selected plan. No credit card is required to start the trial.</p>
+                                    <p>At the end of the trial period, you can choose to upgrade to a paid plan or continue with our limited free plan. You'll receive email reminders 3 days and 1 day before your trial ends.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    How do I add team members to my account?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>To add team members to your account:</p>
+                                    <ol>
+                                        <li>Navigate to <strong>Team Management</strong> in your account settings</li>
+                                        <li>Click on <strong>Invite Team Members</strong></li>
+                                        <li>Enter the email addresses of the people you want to invite</li>
+                                        <li>Assign appropriate roles and permissions</li>
+                                        <li>Send the invitation</li>
+                                    </ol>
+                                    <p>Invited team members will receive an email with a link to join your account. You can manage their permissions and remove them at any time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <p class="text-muted">Didn't find what you were looking for? <a href="#" class="highlight-text">Browse all FAQs</a></p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Section -->
+            <section class="contact-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <div class="contact-card p-5">
+                                <h2 class="contact-title mb-3">Still need help?</h2>
+                                <p class="contact-description mb-4">
+                                    Can't find what you're looking for? Our support team is here to help you.
+                                </p>
+                                <a href="#" class="btn contact-btn">
+                                    <i class="fas fa-envelope me-2"></i> Contact Us
+                                </a>
+                                <div class="contact-options mt-4">
+                                    <p class="mb-2">Other ways to get in touch:</p>
+                                    <a href="#" class="contact-option me-3">
+                                        <i class="fas fa-phone-alt me-1"></i> Call Support
+                                    </a>
+                                    <a href="#" class="contact-option me-3">
+                                        <i class="fas fa-comment-alt me-1"></i> Live Chat
+                                    </a>
+                                    <a href="#" class="contact-option">
+                                        <i class="fab fa-twitter me-1"></i> Twitter
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-5 py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>AscendPro</h5>
+                        <p class="mb-2">Your customer support help desk and knowledge base solution.</p>
+                        <p class="small text-sand">
+                            <i class="fas fa-phone me-1"></i> Support: 1-800-HELP-NOW<br>
+                            <i class="fas fa-envelope me-1"></i> Email: support@ascendpro.com
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-links text-md-end">
+                            <a href="#"><i class="D:\ASCENDPRO\templates\common\home.html"></i>Home</a>
+                            <a href="#"><i class="templates/common/contact.html"></i>Contact</a>
+                            <a href="#"><i class="D:\ASCENDPRO\templates\optional\privacy-terms.html"></i>Privacy Policy</a>
+                        </div>
+                        <p class="text-md-end mt-2 mb-0 small">&copy; 2023 Help Scout. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBtn = document.querySelector('.search-btn');
+            const searchInput = document.querySelector('.search-bar input');
+            
+            searchBtn.addEventListener('click', function() {
+                if (searchInput.value.trim() !== '') {
+                    alert(`Searching for: "${searchInput.value}"`);
+                    // In a real implementation, this would trigger a search
+                }
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (searchInput.value.trim() !== '') {
+                        alert(`Searching for: "${searchInput.value}"`);
+                        // In a real implementation, this would trigger a search
+                    }
+                }
+            });
+            
+            // Highlight the current card on hover
+            const helpCards = document.querySelectorAll('.help-card');
+            helpCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                });
+            });
+            
+            // Contact button animation
+            const contactBtn = document.querySelector('.contact-btn');
+            contactBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            contactBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // FAQ accordion styling on click
+            document.querySelectorAll('.accordion-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all accordion items
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        item.classList.remove('active-faq');
+                    });
+                    
+                    // Add active class to parent of clicked button
+                    const parentItem = this.closest('.accordion-item');
+                    if (!this.classList.contains('collapsed')) {
+                        parentItem.classList.add('active-faq');
+                    }
+                });
+            });
+            
+            // Add hover effect to FAQ items
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('active-faq')) {
+                        this.style.borderColor = 'var(--secondary)';
+                    }
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active-faq')) {
+                        this.style.borderColor = 'var(--sand)';
+                    }
+                });
+            });
+            
+            // Footer links hover effect
+            document.querySelectorAll('.footer-links a').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.color = 'var(--accent)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.color = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

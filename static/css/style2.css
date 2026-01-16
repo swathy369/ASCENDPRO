@@ -1,0 +1,89 @@
+:root {
+    --primary: #3E5F5C;
+    --secondary: #729A94;
+    --accent: #D1A679;
+    --sand: #E6D5C3;
+    --light: #F7F3EC;
+    --dark: #2F3E3B;
+}
+
+/* Global */
+body {
+    background-color: var(--light);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background-color: var(--primary);
+    padding: 20px;
+}
+
+.sidebar .logo {
+    color: var(--light);
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: var(--light);
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--accent);
+    color: var(--dark);
+}
+
+/* Topbar */
+.topbar {
+    background-color: var(--light);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sand);
+}
+
+/* Stats */
+.stat-card {
+    background-color: var(--sand);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.stat-card h6 {
+    color: var(--dark);
+}
+
+.stat-card h3 {
+    color: var(--primary);
+    margin-top: 10px;
+}
+
+/* Table */
+.card-header {
+    background-color: var(--sand);
+    font-weight: 600;
+}
+
+.badge.pending {
+    background-color: var(--accent);
+    color: var(--dark);
+}
+
+/* Buttons */
+.btn-approve {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.btn-approve:hover {
+    background-color: var(--secondary);
+}

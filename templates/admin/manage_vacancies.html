@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AscendPro | Job Vacancies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="D:\ASCENDPRO\static\css\admin.css">
+</head>
+
+<body>
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h4 class="logo">AscendPro</h4>
+        <a href="D:\ASCENDPRO\templates\admin\dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="D:\ASCENDPRO\templates\admin\applicant-approvals.html"><i class="bi bi-person-check"></i> Applicant Approvals</a>
+        <a href="D:\ASCENDPRO\templates\admin\company-approvals.html"><i class="bi bi-building-check"></i> Company Approvals</a>
+        <a href="D:\ASCENDPRO\templates\admin\monitor_resumes.html"><i class="bi bi-file-earmark-text"></i> Resume Monitor</a>
+        <a href="D:\ASCENDPRO\templates\admin\resume_report.html"><i class="bi bi-bar-chart"></i> Resume Reports</a>
+        <a class="active" href="D:\ASCENDPRO\templates\admin\manage_vacancies.html"><i class="bi bi-briefcase"></i> Job Vacancies</a>
+        <a href="D:\ASCENDPRO\templates\admin\complaint.html"><i class="bi bi-chat-left-text"></i> Complaints</a>
+        <a href="D:\ASCENDPRO\templates\admin\setting.html"><i class="bi bi-gear"></i> Settings</a>
+        <a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+
+        <!-- Topbar -->
+        <nav class="topbar">
+            <h5>Job Vacancies Management</h5>
+            <div class="profile">
+                <i class="bi bi-bell"></i>
+                <span class="ms-3">Admin</span>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="container-fluid p-4">
+
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Search job title or company...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>Filter by status</option>
+                        <option>Active</option>
+                        <option>Closed</option>
+                        <option>Blocked</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Job Table -->
+            <div class="card">
+                <div class="card-header">
+                    Job Vacancies Posted by Companies
+                </div>
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+                        <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Posted On</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <tr>
+                            <td>TechNova Pvt Ltd</td>
+                            <td>Software Engineer</td>
+                            <td>Bangalore</td>
+                            <td>08 Jan 2026</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    Disable
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>GreenField Solutions</td>
+                            <td>Data Analyst</td>
+                            <td>Remote</td>
+                            <td>06 Jan 2026</td>
+                            <td><span class="badge bg-warning text-dark">Closed</span></td>
+                            <td>
+                                <button class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    Enable
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>SkyLine Corp</td>
+                            <td>UI/UX Designer</td>
+                            <td>Chennai</td>
+                            <td>05 Jan 2026</td>
+                            <td><span class="badge bg-danger">Blocked</span></td>
+                            <td>
+                                <button class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    Enable
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>
+

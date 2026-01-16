@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaints & Compliments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Your existing style.css -->
+  <link rel="stylesheet" href="D:\ASCENDPRO\static\css\style3.css">
+
+ 
+</head>
+
+<body>
+
+<!-- NAVBAR (use your existing navbar code here) -->
+
+<section class="feedback-section">
+  <div class="container">
+
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark">User Feedback</h2>
+      <p class="text-muted">Share your feedback to help us improve</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Feedback Form -->
+      <div class="col-lg-6">
+        <div class="feedback-card">
+          <h5 class="fw-bold mb-4">
+            <i class="fas fa-pen-to-square me-2"></i>Submit Feedback
+          </h5>
+
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Feedback Type</label>
+              <select class="form-select">
+                <option>Compliment</option>
+                <option>Complaint</option>
+                <option>Suggestion</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-control" placeholder="Enter subject">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Write your feedback..."></textarea>
+            </div>
+            
+             <div class="mb-4">
+            <label class="form-label fw-semibold">Rate Your Experience</label>
+            <select class="form-select">
+              <option>⭐ Excellent</option>
+              <option>⭐⭐ Good</option>
+              <option>⭐⭐⭐ Average</option>
+              <option>⭐⭐⭐⭐ Poor</option>
+            </select>
+          </div>
+
+            <button class="btn btn-primary w-100">
+              <i class="fas fa-paper-plane me-2"></i>Submit
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Feedback List -->
+      <div class="col-lg-6">
+        <div class="feedback-card">
+          <h5 class="fw-bold mb-4">
+            <i class="fas fa-comments me-2"></i>Your Submissions
+          </h5>
+
+          <!-- Item -->
+          <div class="mb-3 p-3 border rounded">
+            <span class="badge badge-compliment mb-2">Compliment</span>
+            <h6 class="fw-bold mt-2">Great Platform</h6>
+            <p class="text-muted mb-1">Very useful for job search and resume building.</p>
+            <small class="text-success">Response: Thank you for your feedback!</small>
+          </div>
+
+          <!-- Item -->
+          <div class="mb-3 p-3 border rounded">
+            <span class="badge badge-complaint mb-2">Complaint</span>
+            <h6 class="fw-bold mt-2">Slow Loading</h6>
+            <p class="text-muted mb-1">Job listing page loads slowly sometimes.</p>
+            <small class="text-warning">Status: Under Review</small>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AscendPro | Resume Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="D:\website\admin_style.css">
+</head>
+
+<body>
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h4 class="logo">AscendPro</h4>
+        <a href="D:\ASCENDPRO\templates\admin\dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="D:\ASCENDPRO\templates\admin\applicant-approvals.html"><i class="bi bi-person-check"></i> Applicant Approvals</a>
+        <a href="D:\ASCENDPRO\templates\admin\company-approvals.html"><i class="bi bi-building-check"></i> Company Approvals</a>
+        <a class="active" href="D:\ASCENDPRO\templates\admin\monitor_resumes.html"><i class="bi bi-file-earmark-text"></i> Resume Monitor</a>
+        <a href="D:\ASCENDPRO\templates\admin\resume_report.html"><i class="bi bi-bar-chart"></i> Resume Reports</a>
+        <a href="D:\ASCENDPRO\templates\admin\manage_vacancies.html"><i class="bi bi-briefcase"></i> Job Vacancies</a>
+        <a href="D:\ASCENDPRO\templates\admin\complaint.html"><i class="bi bi-chat-left-text"></i> Complaints</a>
+        <a href="D:\ASCENDPRO\templates\admin\setting.html"><i class="bi bi-gear"></i> Settings</a>
+        <a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+
+        <!-- Topbar -->
+        <nav class="topbar">
+            <h5>Resume Builder Monitor</h5>
+            <div class="profile">
+                <i class="bi bi-bell"></i>
+                <span class="ms-3">Admin</span>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="container-fluid p-4">
+
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Search applicant or resume...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>Filter by completion status</option>
+                        <option>Completed</option>
+                        <option>In Progress</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Resume Table -->
+            <div class="card">
+                <div class="card-header">
+                    Resumes Created by Applicants
+                </div>
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+                        <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Resume Title</th>
+                            <th>Created On</th>
+                            <th>Completion Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <tr>
+                            <td>Anjali S</td>
+                            <td>Software Engineer Resume</td>
+                            <td>08 Jan 2026</td>
+                            <td><span class="badge pending">In Progress</span></td>
+                            <td>
+                                <button class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Rahul M</td>
+                            <td>Web Developer Resume</td>
+                            <td>07 Jan 2026</td>
+                            <td><span class="badge bg-success">Completed</span></td>
+                            <td>
+                                <button class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>

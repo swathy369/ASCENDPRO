@@ -1,0 +1,229 @@
+/* 🔷 COLOR PALETTE */
+:root {
+  --deep-lagoon: #3E5F5C;
+  --coastal-teal: #729A94;
+  --golden-mirage: #D1A679;
+  --sunkissed-sand: #E6D5C3;
+  --luminous-pearl: #F7F3EC;
+  --background-very-light: #F7F3EC;
+  --background-light: #E6D5C3;
+}
+
+/* 🔷 NAVBAR */
+.navbar {
+  background: rgba(62,95,92,0.95);
+}/* 🔷 NAVBAR VISIBILITY FIX – COMPANY MODULE */
+
+/* Brand & links */
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #F7F3EC !important;   /* visible light text */
+  font-weight: 600;
+}
+
+/* Link hover */
+.navbar .nav-link:hover {
+  color: #D1A679 !important;  /* golden hover */
+}
+
+/* Navbar button (Login / Logout / Action buttons) */
+.navbar .btn,
+.navbar .btn-primary,
+.navbar .btn-outline-light {
+  color: #2f3e3b !important;
+  background-color: #E6D5C3 !important;
+  border: none;
+  font-weight: 600;
+}
+
+.navbar .btn:hover {
+  background-color: #D1A679 !important;
+  color: #000 !important;
+}
+
+
+/* 🔷 DASHBOARD */
+.dashboard-section {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--deep-lagoon),
+    var(--coastal-teal)
+  );
+}
+
+.text-sand {
+  color: var(--sunkissed-sand);
+}
+
+/* 🔷 DASHBOARD CARDS */
+.dashboard-card {
+  background: rgba(247,243,236,0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 30px;
+  border: 1px solid rgba(230,213,195,0.3);
+  color: var(--luminous-pearl);
+}
+
+.dashboard-card h5 {
+  font-weight: 600;
+}
+
+/* 🔷 HOVER ANIMATION */
+.card-animate {
+  transition: all 0.35s ease;
+}
+
+.card-animate:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+}
+
+/* 🔷 BUTTON */
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--golden-mirage),
+    var(--coastal-teal)
+  );
+  border: none;
+  color: #000;
+  font-weight: 600;
+}
+/* 🔷 RESUME BUILDER SECTION */
+.resume-section {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--deep-lagoon),
+    var(--coastal-teal)
+  );
+}
+
+.resume-card {
+  background: rgba(247,243,236,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 35px;
+  max-width: 850px;
+  border: 1px solid rgba(230,213,195,0.3);
+  color: var(--luminous-pearl);
+}
+
+/* 🔷 SECTION TITLES */
+.section-title {
+  color: var(--golden-mirage);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* 🔷 INPUTS */
+.custom-input {
+  background: transparent;
+  border: 1px solid var(--coastal-teal);
+  color: var(--luminous-pearl);
+}
+
+.custom-input::placeholder {
+  color: rgba(247,243,236,0.6);
+}
+
+.custom-input:focus {
+  border-color: var(--golden-mirage);
+  box-shadow: none;
+  background: transparent;
+}
+
+/* 🔷 OUTLINE BUTTON */
+.btn-outline-light {
+  border-color: var(--sunkissed-sand);
+  color: var(--sunkissed-sand);
+}
+
+.btn-outline-light:hover {
+  background: var(--sunkissed-sand);
+  color: #000;
+}
+.status-section,
+.analysis-section,
+.notify-section {
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--deep-lagoon),var(--coastal-teal));
+}
+
+.status-table {
+  background:rgba(247,243,236,0.1);
+  color:var(--luminous-pearl);
+}
+
+.analysis-card,
+.notify-card {
+  max-width:600px;
+  background:rgba(247,243,236,0.12);
+  border-radius:18px;
+  padding:25px;
+  margin:15px auto;
+  color:var(--luminous-pearl);
+  border:1px solid rgba(230,213,195,0.3);
+}
+/* 🔷 JOB LISTINGS */
+.jobs-section {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--deep-lagoon),
+    var(--coastal-teal)
+  );
+}
+
+.job-card {
+  background: rgba(247,243,236,0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid rgba(230,213,195,0.3);
+  color: var(--luminous-pearl);
+}
+
+.job-card h5 {
+  font-weight: 600;
+}
+
+.job-card .badge {
+  background: var(--golden-mirage);
+  color: #000;
+}
+/* Page specific */
+.feedback-section {
+  min-height: 100vh;
+  padding: 120px 0 60px;
+  background: linear-gradient(135deg, var(--background-very-light), var(--background-light));
+}
+
+.feedback-card {
+  background:white;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  animation: fadeUp 1s ease;
+}
+
+.badge-complaint {
+  background-color: #dc3545;
+}
+
+.badge-compliment {
+  background-color: #198754;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

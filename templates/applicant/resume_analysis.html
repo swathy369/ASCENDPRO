@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* Your existing styles */
+        /* 🔷 COLOR PALETTE */
+        :root {
+          --deep-lagoon: #3E5F5C;
+          --coastal-teal: #729A94;
+          --golden-mirage: #D1A679;
+          --sunkissed-sand: #E6D5C3;
+          --luminous-pearl: #F7F3EC;
+          --background-very-light: #F7F3EC;
+          --background-light: #E6D5C3;
+        }
+
+        /* 🔷 NAVBAR */
+        .navbar {
+          background: rgba(62,95,92,0.95);
+        }
+        /* 🔷 NAVBAR VISIBILITY FIX – COMPANY MODULE */
+
+        /* Brand & links */
+        .navbar .navbar-brand,
+        .navbar .nav-link {
+          color: #F7F3EC !important;   /* visible light text */
+          font-weight: 600;
+        }
+
+        /* Link hover */
+        .navbar .nav-link:hover {
+          color: #D1A679 !important;  /* golden hover */
+        }
+
+        /* Navbar button (Login / Logout / Action buttons) */
+        .navbar .btn,
+        .navbar .btn-primary,
+        .navbar .btn-outline-light {
+          color: #2f3e3b !important;
+          background-color: #E6D5C3 !important;
+          border: none;
+          font-weight: 600;
+        }
+
+        .navbar .btn:hover {
+          background-color: #D1A679 !important;
+          color: #000 !important;
+        }
+
+        /* 🔷 ANALYSIS RESULT SECTION */
+        .analysis-result-section {
+          min-height: 100vh;
+          padding: 120px 0 60px;
+          background: linear-gradient(
+            135deg,
+            var(--deep-lagoon),
+            var(--coastal-teal)
+          );
+        }
+
+        .analysis-card {
+          background: rgba(247,243,236,0.12);
+          backdrop-filter: blur(12px);
+          border-radius: 20px;
+          padding: 35px;
+          margin-bottom: 30px;
+          border: 1px solid rgba(230,213,195,0.3);
+          color: var(--luminous-pearl);
+        }
+
+        /* 🔷 SECTION TITLES */
+        .section-title {
+          color: var(--golden-mirage);
+          margin-bottom: 25px;
+          font-weight: 600;
+          border-bottom: 2px solid rgba(209,166,121,0.3);
+          padding-bottom: 10px;
+        }
+
+        /* 🔷 SCORE DISPLAY */
+        .score-circle {
+          width: 180px;
+          height: 180px;
+          border-radius: 50%;
+          background: conic-gradient(
+            var(--golden-mirage) 0% 75%,
+            rgba(247,243,236,0.2) 75% 100%
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 25px;
+          position: relative;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .score-circle-inner {
+          width: 140px;
+          height: 140px;
+          border-radius: 50%;
+          background: rgba(62,95,92,0.9);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          color: var(--luminous-pearl);
+        }
+
+        .score-value {
+          font-size: 3rem;
+          font-weight: 700;
+          line-height: 1;
+        }
+
+        .score-label {
+          font-size: 0.9rem;
+          opacity: 0.9;
+        }
+
+        /* 🔷 SKILL TAGS */
+        .skill-tag {
+          display: inline-block;
+          background: rgba(209,166,121,0.2);
+          color: var(--luminous-pearl);
+          padding: 8px 16px;
+          border-radius: 50px;
+          margin: 5px;
+          font-size: 0.9rem;
+          border: 1px solid rgba(209,166,121,0.3);
+          transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+          background: rgba(209,166,121,0.4);
+          transform: translateY(-3px);
+        }
+
+        .skill-tag.matched {
+          background: rgba(114,154,148,0.4);
+          border-color: var(--coastal-teal);
+        }
+
+        .skill-tag.missing {
+          background: rgba(62,95,92,0.4);
+          border-color: var(--deep-lagoon);
+          opacity: 0.7;
+        }
+
+        /* 🔷 KEYWORD MATCHING */
+        .keyword-match-bar {
+          height: 10px;
+          background: rgba(247,243,236,0.1);
+          border-radius: 5px;
+          margin: 15px 0;
+          overflow: hidden;
+        }
+
+        .keyword-match-fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--coastal-teal), var(--golden-mirage));
+          border-radius: 5px;
+          width: 75%; /* This will be dynamically set */
+        }
+
+        .match-percentage {
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: var(--golden-mirage);
+        }
+
+        /* 🔷 SUMMARY CARD */
+        .summary-card {
+          background: rgba(62,95,92,0.2);
+          border-left: 4px solid var(--golden-mirage);
+          padding: 20px;
+          border-radius: 0 10px 10px 0;
+          margin: 20px 0;
+        }
+
+        /* 🔷 RECOMMENDATIONS */
+        .recommendation-item {
+          padding: 15px;
+          background: rgba(247,243,236,0.05);
+          border-radius: 10px;
+          margin-bottom: 10px;
+          border-left: 3px solid var(--coastal-teal);
+        }
+
+        .recommendation-item i {
+          color: var(--golden-mirage);
+          margin-right: 10px;
+        }
+
+        /* 🔷 BUTTONS */
+        .btn-analysis {
+          background: linear-gradient(
+            135deg,
+            var(--golden-mirage),
+            var(--coastal-teal)
+          );
+          border: none;
+          color: #000;
+          font-weight: 600;
+          padding: 12px 30px;
+          border-radius: 50px;
+          transition: all 0.3s ease;
+        }
+
+        .btn-analysis:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+          color: #000;
+        }
+
+        /* 🔷 RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+          .score-circle {
+            width: 150px;
+            height: 150px;
+          }
+          
+          .score-circle-inner {
+            width: 110px;
+            height: 110px;
+          }
+          
+          .score-value {
+            font-size: 2.5rem;
+          }
+          
+          .analysis-card {
+            padding: 25px 20px;
+          }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔷 NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-file-earmark-text me-2"></i>ResumeAnalyzer Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-house-door me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-file-earmark-text me-1"></i> Resume Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-briefcase me-1"></i> Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-bar-chart me-1"></i> Insights</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-2 mt-lg-0">
+                    <button class="btn btn-primary"><i class="bi bi-person-circle me-1"></i> Profile</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🔷 ANALYSIS RESULT SECTION -->
+    <section class="analysis-result-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h1 class="text-sand">Resume Analysis Results</h1>
+                    <p class="text-light">Analyzed resume: <strong>John_Doe_Senior_Developer.pdf</strong></p>
+                    <p class="text-light">Job Position: <strong>Senior Full-Stack Developer</strong></p>
+                </div>
+            </div>
+
+            <!-- SCORE & SUMMARY ROW -->
+            <div class="row mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="analysis-card text-center h-100">
+                        <h3 class="section-title text-center">Overall Score</h3>
+                        <div class="score-circle">
+                            <div class="score-circle-inner">
+                                <div class="score-value">7.8</div>
+                                <div class="score-label">/10</div>
+                            </div>
+                        </div>
+                        <p class="mb-0">Good match for the position. Some areas need improvement.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="analysis-card h-100">
+                        <h3 class="section-title">Executive Summary</h3>
+                        <div class="summary-card">
+                            <p>Your resume shows strong technical skills in full-stack development with particular expertise in JavaScript frameworks. However, it could benefit from more emphasis on cloud technologies and containerization which are highly valued for this position.</p>
+                            <p>The resume structure is clear and professional, but consider adding more quantifiable achievements to demonstrate impact.</p>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Strengths</h5>
+                                <ul class="text-light">
+                                    <li>Strong JavaScript/TypeScript skills</li>
+                                    <li>Excellent project experience</li>
+                                    <li>Good educational background</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i> Areas to Improve</h5>
+                                <ul class="text-light">
+                                    <li>Limited cloud experience</li>
+                                    <li>Missing containerization skills</li>
+                                    <li>Could use more metrics</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXTRACTED SKILLS & KEYWORD MATCH ROW -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="analysis-card h-100">
+                        <h3 class="section-title">Extracted Skills</h3>
+                        <p class="text-light mb-4">Skills identified from your resume:</p>
+                        
+                        <div class="mb-4">
+                            <h5 class="text-sand">Technical Skills</h5>
+                            <div>
+                                <span class="skill-tag matched">JavaScript</span>
+                                <span class="skill-tag matched">TypeScript</span>
+                                <span class="skill-tag matched">React</span>
+                                <span class="skill-tag matched">Node.js</span>
+                                <span class="skill-tag matched">Python</span>
+                                <span class="skill-tag">Django</span>
+                                <span class="skill-tag matched">SQL</span>
+                                <span class="skill-tag">MongoDB</span>
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag matched">REST API</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="text-sand">Soft Skills</h5>
+                            <div>
+                                <span class="skill-tag">Team Leadership</span>
+                                <span class="skill-tag matched">Problem Solving</span>
+                                <span class="skill-tag">Communication</span>
+                                <span class="skill-tag matched">Project Management</span>
+                                <span class="skill-tag">Agile Methodologies</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h5 class="text-sand">Missing Skills</h5>
+                            <p class="text-light small">Skills in the job description not found in your resume:</p>
+                            <div>
+                                <span class="skill-tag missing">Docker</span>
+                                <span class="skill-tag missing">Kubernetes</span>
+                                <span class="skill-tag missing">AWS/Azure</span>
+                                <span class="skill-tag missing">GraphQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="analysis-card h-100">
+                        <h3 class="section-title">Keyword Match Analysis</h3>
+                        <p class="text-light mb-4">How well your resume matches the job description keywords:</p>
+                        
+                        <div class="text-center mb-5">
+                            <div class="match-percentage">75%</div>
+                            <p class="text-light">Keyword Match Rate</p>
+                            <div class="keyword-match-bar">
+                                <div class="keyword-match-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="text-sand">Matched Keywords (12/16)</h5>
+                            <div class="text-light">
+                                <p><i class="bi bi-check-circle-fill text-success me-2"></i> JavaScript, TypeScript, React, Node.js, SQL, REST API, Problem Solving, Project Management, Full-Stack Development, Web Applications, Team Collaboration, Code Review</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h5 class="text-sand">Missing Keywords</h5>
+                            <div class="text-light">
+                                <p><i class="bi bi-x-circle-fill text-danger me-2"></i> Docker, Kubernetes, Cloud Infrastructure, Microservices</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5 class="text-sand">Keyword Density</h5>
+                            <p class="text-light small">Frequency of important keywords in your resume:</p>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>JavaScript</span>
+                                    <span>12 mentions</span>
+                                </div>
+                                <div class="progress" style="height: 8px; background: rgba(247,243,236,0.1);">
+                                    <div class="progress-bar bg-warning" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>React</span>
+                                    <span>8 mentions</span>
+                                </div>
+                                <div class="progress" style="height: 8px; background: rgba(247,243,236,0.1);">
+                                    <div class="progress-bar bg-warning" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECOMMENDATIONS & ACTIONS ROW -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="analysis-card">
+                        <h3 class="section-title">Recommendations & Next Steps</h3>
+                        <div class="row">
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Add missing keywords:</strong> Incorporate Docker, Kubernetes, and cloud technologies into your skills section.
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Quantify achievements:</strong> Add metrics like "Improved performance by 40%" or "Reduced load time by 2 seconds".
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Update your summary:</strong> Tailor your professional summary to highlight full-stack experience with modern tech stacks.
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Consider certifications:</strong> AWS or Docker certifications would significantly boost your resume score.
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Optimize structure:</strong> Move the most relevant skills and experiences closer to the top of your resume.
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <strong>Proofread:</strong> Check for any spelling or grammatical errors in your updated resume.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <button class="btn btn-analysis me-3"><i class="bi bi-download me-2"></i> Download Full Report</button>
+                            <button class="btn btn-outline-light"><i class="bi bi-arrow-clockwise me-2"></i> Analyze Another Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple animation for skill tags
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillTags = document.querySelectorAll('.skill-tag');
+            
+            skillTags.forEach((tag, index) => {
+                // Add slight delay for staggered animation
+                tag.style.animationDelay = `${index * 0.05}s`;
+                tag.classList.add('animate__animated', 'animate__fadeInUp');
+            });
+            
+            // Simulate score counting animation
+            const scoreElement = document.querySelector('.score-value');
+            const targetScore = 7.8;
+            let currentScore = 0;
+            const increment = targetScore / 20;
+            
+            const countUp = setInterval(() => {
+                currentScore += increment;
+                if (currentScore >= targetScore) {
+                    currentScore = targetScore;
+                    clearInterval(countUp);
+                }
+                scoreElement.textContent = currentScore.toFixed(1);
+            }, 50);
+            
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</body>
+</html>

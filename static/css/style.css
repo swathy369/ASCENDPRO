@@ -1,0 +1,248 @@
+:root {
+    --primary: #3E5F5C;      /* Deep Lagoon */
+    --secondary: #729A94;    /* Coastal Teal */
+    --accent: #D1A679;       /* Golden Mirage */
+    --sand: hsl(31, 41%, 83%);         /* Sunkissed Sand */
+    --light: #F7F3EC;        /* Luminous Pearl */
+    --dark: #2f3e3b;
+}
+/* 🔷 JOB LISTINGS */
+.jobs-section {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--deep-lagoon),
+    var(--coastal-teal)
+  );
+}
+
+.job-card {
+  background: rgba(247,243,236,0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid rgba(230,213,195,0.3);
+  color: var(--luminous-pearl);
+}
+
+.job-card h5 {
+  font-weight: 600;
+}
+
+.job-card .badge {
+  background: var(--golden-mirage);
+  color: #000;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(247, 243, 236, 0.95);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.nav-link.active,
+.nav-link:hover {
+    color: var(--primary);
+}
+.navbar .btn-primary {
+    background-color: #3E5F5C;
+    border-color: #3E5F5C;
+    color: #F7F3EC;
+    font-weight: 500;
+}
+
+.navbar .btn-primary:hover {
+    background-color: #729A94; /* Coastal Teal */
+    border-color: #729A94;
+    color: #ffffff;
+}
+
+
+/* HERO */
+.hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(135deg, var(--sand), var(--light));
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin: 20px 0 30px;
+}
+
+/* SEARCH BOX */
+.search-box {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.form-control {
+    border: none;
+    background: #fff;
+}
+
+.btn-search {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+}
+
+.btn-search:hover {
+    background: var(--secondary);
+}
+
+/* POPULAR */
+.popular {
+    margin-top: 18px;
+}
+
+.popular a {
+    background: var(--sand);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+/* IMAGE */
+.hero-img {
+    max-width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* CATEGORIES */
+.categories {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    color: var(--primary);
+}
+
+.category-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    transition: 0.4s;
+}
+
+.category-card i {
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    background: var(--sand);
+}
+
+/* FOOTER */
+footer {
+    background: var(--primary);
+    color: var(--light);
+    text-align: center;
+    padding: 25px;
+}
+/* 🔷 CONTACT BACKGROUND */
+.contact-bg-section {
+    position: relative;
+    background: url("D:\New folder\image\about-bg.jpg") center/cover no-repeat;
+    min-height: 100vh;
+}
+
+.contact-bg-section .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(62, 95, 92, 0.85),
+        rgba(46, 70, 68, 0.95)
+    );
+}
+
+/* 🔷 CONTACT CARD */
+.contact-card {
+    background: rgba(247, 243, 236, 0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(230, 213, 195, 0.3);
+}
+
+/* 🔷 HEADINGS */
+.contact-card h2 {
+    color: var(--luminous-pearl);
+}
+
+.contact-card p {
+    color: var(--sunkissed-sand);
+}
+
+/* 🔷 INPUTS */
+.custom-input {
+    background: transparent;
+    border: 1px solid var(--coastal-teal);
+    color: var(--luminous-pearl);
+}
+
+.custom-input::placeholder {
+    color: rgba(247, 243, 236, 0.6);
+}
+
+.custom-input:focus {
+    border-color: var(--golden-mirage);
+    box-shadow: none;
+}
+
+/* 🔷 BUTTON */
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        var(--golden-mirage),
+        var(--coastal-teal)
+    );
+    border: none;
+    color: #000;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(
+        135deg,
+        var(--coastal-teal),
+        var(--golden-mirage)
+    );
+}

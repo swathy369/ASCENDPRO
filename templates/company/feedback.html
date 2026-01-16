@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback | AscendPro</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+<!-- 🔷 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">AscendPro</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#feedbackNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="feedbackNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="applicant-dashboard.html">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="jobs.html">Jobs</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="D:\website\feedback.html">Feedback</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-outline-light ms-2" href="logout.html">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🔷 FEEDBACK SECTION -->
+<section class="feedback-section">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="text-center mb-5" data-aos="fade-down">
+      <h2 class="fw-bold">User Feedback</h2>
+      <p class="text-muted">Your feedback helps us improve AscendPro</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Feedback Card -->
+        <div class="feedback-card" data-aos="fade-up">
+
+          <!-- Feedback Type -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Feedback Type</label>
+            <select class="form-select">
+              <option selected disabled>Select feedback type</option>
+              <option>Compliment</option>
+              <option>Suggestion</option>
+              <option>Complaint</option>
+            </select>
+          </div>
+
+          <!-- Subject -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Subject</label>
+            <input type="text" class="form-control" placeholder="Enter feedback subject">
+          </div>
+
+          <!-- Message -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Write your feedback here..."></textarea>
+          </div>
+
+          <!-- Rating -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Rate Your Experience</label>
+            <select class="form-select">
+              <option>⭐ Excellent</option>
+              <option>⭐⭐ Good</option>
+              <option>⭐⭐⭐ Average</option>
+              <option>⭐⭐⭐⭐ Poor</option>
+            </select>
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex justify-content-end gap-3">
+            <button class="btn btn-outline-light">Cancel</button>
+            <button class="btn btn-primary">Submit Feedback</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 900, once: true });
+</script>
+
+</body>
+</html>
